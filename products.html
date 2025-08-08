@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Components - PL Electronics | Complete Product Catalog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #003366;
+            --secondary: #333;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --accent: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        
+
+        /* Page Header */
+        .page-header {
+            background-color: var(--primary);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #D4AF37;
+        }
+
+        /* Products Page */
+        .products-page {
+            padding: 50px 0;
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+        }
+
+        select,
+        input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .search-group {
+            display: flex;
+            margin-left: auto;
+        }
+
+        .search-group input {
+            min-width: 250px;
+        }
+
+        .search-group button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* Category Navigation */
+        .category-navigation {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .scroll-container {
+            display: flex;
+            gap: 15px;
+            white-space: nowrap;
+        }
+
+        .category-link {
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-link:hover,
+        .category-link.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Category Sections */
+        .category-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .category-header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .view-all {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Product Card */
+        .product-card {
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+
+        .product-card:hover .product-overlay {
+            bottom: 0;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .btn-add-to-cart {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-add-to-cart:hover {
+            background: #45a049;
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .product-info h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .product-info h3 a:hover {
+            color: #4CAF50;
+        }
+
+        .product-category {
+            color: #777;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: #e63946;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+       
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom p{
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--secondary);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+        
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+                padding: 20px;
+            }
+
+            .main-nav.active {
+                left: 0;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+            }
+
+            .main-nav li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .mobile-menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .filter-controls {
+                flex-direction: column;
+            }
+
+            .search-group {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .search-group input {
+                width: 100%;
+            }
+
+            .cta-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=644,fit=crop,q=95/YKb178Zk5RsjPxJe/logo_-_copy-removebg-preview-AGBM1ybgeVh8z1e8.png"
+                        alt="PL Electronics" class="logo">
+                </a>
+                
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="products.html" class="active">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">GET A QUOTE</a></li>
+                    </ul>
+                </nav>
+                
+
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Electronic Components Catalog</h1>
+            <p>Comprehensive range of high-quality electronic components for industrial, commercial, and manufacturing
+                applications</p>
+        </div>
+    </section>
+
+    <!-- Products Main Content -->
+    <main class="products-page">
+        <div class="container">
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="category-filter">Category:</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="automation">Automation & Control</option>
+                        <option value="enclosures">Boxes, Enclosures, Racks</option>
+                        <option value="cable-assemblies">Cable Assemblies</option>
+                        <option value="connectors">Connectors</option>
+                        <option value="electromechanical">Electromechanical</option>
+                        <option value="hardware">Hardware & Fasteners</option>
+                        <option value="ics">Integrated Circuits (ICs)</option>
+                        <option value="networking">Networking Solutions</option>
+                        <option value="passives">Passives</option>
+                        <option value="power">Power</option>
+                        <option value="semiconductors">Semiconductors</option>
+                        <option value="test-measurement">Test & Measurement</option>
+                        <option value="tools">Tools</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="industry-filter">Industry:</label>
+                    <select id="industry-filter">
+                        <option value="all">All Industries</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="automotive">Automotive</option>
+                        <option value="telecom">Telecommunications</option>
+                        <option value="medical">Medical</option>
+                        <option value="consumer">Consumer Electronics</option>
+                    </select>
+                </div>
+
+                <div class="search-group">
+                    <input type="text" id="product-search" placeholder="Search products...">
+                    <button type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Navigation -->
+            <div class="category-navigation">
+                <div class="scroll-container">
+                    <a href="#automation" class="category-link">Automation</a>
+                    <a href="#enclosures" class="category-link">Enclosures</a>
+                    <a href="#cable-assemblies" class="category-link">Cable Assemblies</a>
+                    <a href="#connectors" class="category-link">Connectors</a>
+                    <a href="#electromechanical" class="category-link">Electromechanical</a>
+                    <a href="#hardware" class="category-link">Hardware</a>
+                    <a href="#ics" class="category-link">ICs</a>
+                    <a href="#networking" class="category-link">Networking</a>
+                    <a href="#power" class="category-link">Power</a>
+                    <a href="#semiconductors" class="category-link">Semiconductors</a>
+                    <a href="#test-measurement" class="category-link">Test & Tools</a>
+                </div>
+            </div>
+
+            <!-- Automation & Control Section -->
+            <section id="automation" class="category-section" data-category="automation">
+                <div class="category-header">
+                    <h2>Automation & Control</h2>
+                  
+                </div>
+                <div class="products-grid">
+                    <!-- Product Card 1 -->
+                    <!-- Product Card 1 - Industrial PLC Controller -->
+                    <div class="product-card" data-industry="industrial"
+                        data-search="plc controller industrial automation">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1370527952/photo/automatic-programmable-logic-controller-plc-high-precision-equipment-for-machine-or.jpg?s=612x612&w=0&k=20&c=hf2gaaOf7L1AQOmvcnWTiL-RmdJH9DqnmI6CbvqV2os="
+                                alt="PLC Controller" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Industrial PLC Controller</a></h3>
+                            <p class="product-category">Automation / Control Systems</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 - Proximity Sensor -->
+                    <div class="product-card" data-industry="industrial" data-search="proximity sensor automation">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1291525072/photo/sound-sensor-also-called-as-sound-detector-used-in-electronic-projects-mainly-in-open-source.jpg?s=612x612&w=0&k=20&c=9KQaviaauF5TXXZrYvw26Tof0dibT4hbRFunkDIUOOI="
+                                alt="Industrial Sensor" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Proximity Sensor</a></h3>
+                            <p class="product-category">Automation / Sensors</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 - Touchscreen HMI Panel -->
+                    <div class="product-card" data-industry="industrial" data-search="hmi panel touchscreen">
+                        <div class="product-badge">New</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1160357515/photo/operation-panel-on-machine-fence.jpg?s=612x612&w=0&k=20&c=63edVpnbTz_8a_PUMvkJo6xJPt2WErdPbJIpO1L3Pt0="
+                                alt="HMI Panel" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Touchscreen HMI Panel</a></h3>
+                            <p class="product-category">Automation / Interface</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 - Brushless Motor Controller -->
+                    <div class="product-card" data-industry="automotive" data-search="motor controller automation">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2192520263/photo/brushless-motor-for-installation-on-homemade-fpv-drone-components-for-assembling-quadcopters.jpg?s=612x612&w=0&k=20&c=2haWcUcTP_KDE5MTTQnUxZD1Dz2osdX0qETMY7scwLg="
+                                alt="Motor Controller" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Brushless Motor Controller</a></h3>
+                            <p class="product-category">Automation / Motor Control</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Boxes, Enclosures, Racks Section -->
+            <section id="enclosures" class="category-section" data-category="enclosures">
+                <div class="category-header">
+                    <h2>Boxes, Enclosures & Racks</h2>
+                    
+                </div>
+                <div class="products-grid">
+                    <!-- Product Card 1 - NEMA 4X Enclosure -->
+                    <div class="product-card" data-industry="industrial" data-search="nema enclosure">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1408619785/photo/industrial-enclosure-made-in-stainless-steel-material-3d-rendering-isolated-on-white.jpg?s=612x612&w=0&k=20&c=qpCXKs_YoQnm1jj2IIQAmsLRQrU84jxc_bUoX4Sf7NQ="
+                                alt="NEMA Enclosure" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">NEMA 4X Enclosure</a></h3>
+                            <p class="product-category">Enclosures / Industrial</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 - 19" Server Rack Cabinet -->
+                    <div class="product-card" data-industry="telecom" data-search="server rack cabinet">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1493428128/photo/3d-rendering-of-a-server-rack-isolated-on-a-white-background.jpg?s=612x612&w=0&k=20&c=TyM4nQVwI_IO_4M2CKJ6nmtRC_TFJxh10KAkm44R5OY="
+                                alt="Server Rack" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">19" Server Rack Cabinet</a></h3>
+                            <p class="product-category">Racks / Data Center</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 - Wall-Mount Junction Box -->
+                    <div class="product-card" data-industry="industrial" data-search="wall mount junction box">
+                        <div class="product-badge">Weatherproof</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/813665436/photo/electrical-wiring-on-the-wall.jpg?s=612x612&w=0&k=20&c=bWiFV3H2xdKVD7TEMWa3mTSSCQzK4z3Zqs6oKHmVUlk="
+                                alt="Wall-Mount Enclosure" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Wall-Mount Junction Box</a></h3>
+                            <p class="product-category">Enclosures / Outdoor</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 - DIN Rail Mount Enclosure -->
+                    <div class="product-card" data-industry="industrial" data-search="din rail enclosure">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1463835109/photo/electric-board-plastic.jpg?s=612x612&w=0&k=20&c=etmxbzgB0UBkclu_xLrqhNtx3eslfqAAR-0YE-2v8qU="
+                                alt="DIN Rail Enclosure" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">DIN Rail Mount Enclosure</a></h3>
+                            <p class="product-category">Enclosures / Industrial</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cable Assemblies Section -->
+            <section id="cable-assemblies" class="category-section" data-category="cable-assemblies">
+                <div class="category-header">
+                    <h2>Cable Assemblies</h2>
+                  
+                </div>
+                <div class="products-grid">
+                    <!-- Product Card 1 - Custom Cable Assembly -->
+                    <div class="product-card" data-industry="telecom" data-search="custom cable assembly">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2219011422/photo/atx-power-supply-connectors-with-color-coded-wires.jpg?s=612x612&w=0&k=20&c=4qEO5sFHEaOUKG3KI1AYV5AMNlmqU-vrBt5aicofOW8="
+                                alt="Custom Cable Assembly" loading="lazy">
+
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Custom Cable Assembly</a></h3>
+                            <p class="product-category">Cables / Custom</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 - Industrial Wire Harness -->
+                    <div class="product-card" data-industry="industrial" data-search="harness assembly">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1553534877/photo/computer-power-supply-cables-isolated.jpg?s=612x612&w=0&k=20&c=qkWSfXEg5nYVA7Li2-r36AE2Icv4Gl6RScEVM12vlm0="
+                                alt="Wire Harness Assembly" loading="lazy">
+                          
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Industrial Wire Harness</a></h3>
+                            <p class="product-category">Cables / Harness</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 - Medical Grade Cable -->
+                    <div class="product-card" data-industry="medical" data-search="medical cable assembly">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/480255374/photo/cables-from-the-medical-device.jpg?s=612x612&w=0&k=20&c=h1Pq3zKbCgupmbi3-J9MJ2YJUNWtq3cX34LWPUpyaXA="
+                                alt="Medical Cable Assembly" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Medical Grade Cable</a></h3>
+                            <p class="product-category">Cables / Medical</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 - Automotive Wire Harness -->
+                    <div class="product-card" data-industry="automotive" data-search="automotive cable assembly">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1454543577/photo/large-wide-cable-with-wires-and-connectors-and-terminals-in-the-wiring-repair-shop-and.jpg?s=612x612&w=0&k=20&c=7spaBbD74lXa3rkgSiosl3tLTuSeHHfb9umbyBnLcB0="
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Automotive Wire Harness</a></h3>
+                            <p class="product-category">Cables / Automotive</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Connectors Section -->
+            <section id="connectors" class="category-section" data-category="connectors">
+                <div class="category-header">
+                    <h2>Connectors</h2>
+                    
+                </div>
+                <div class="products-grid">
+                    <!-- Product Card 1 - Industrial Circular Connector -->
+                    <div class="product-card" data-industry="industrial" data-search="circular connector">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/483957361/photo/electronic-plug.jpg?s=612x612&w=0&k=20&c=So9joNS6v-1U3ZtT-yvUnkAthEGqS47N0KHt7oRF9pw="
+                                alt="Circular Connector" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Industrial Circular Connector</a></h3>
+                            <p class="product-category">Connectors / Industrial</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 - RJ45 Ethernet Connector -->
+                    <div class="product-card" data-industry="telecom" data-search="rj45 connector">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2178290563/photo/close-up-of-rj-45-ethernet-networking-jack-isolated.jpg?s=612x612&w=0&k=20&c=ozA6PC38XekviuA2FIfazgC2rz6Gwtjp0T3i9MCd6VQ="
+                                alt="RJ45 Connector" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">RJ45 Ethernet Connector</a></h3>
+                            <p class="product-category">Connectors / Networking</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 - USB Type-C Connector -->
+                    <div class="product-card" data-industry="consumer" data-search="usb connector">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1287124121/photo/usb-type-c-charging-cable.jpg?s=612x612&w=0&k=20&c=J1qAd7ilUxUMTCch6NGovAa3qub1inz7mB3-3zGNIpo="
+                                alt="USB Connector" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">USB Type-C Connector</a></h3>
+                            <p class="product-category">Connectors / Consumer</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 - Automotive Wire Connector -->
+                    <div class="product-card" data-industry="automotive" data-search="automotive connector">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1045228858/photo/automotive-wiring-connector.jpg?s=612x612&w=0&k=20&c=pcSSghaL12GFHWtQgfqbhOLvfY5fSYF-MVjIiqKEjVw="
+                                alt="Automotive Connector" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Automotive Wire Connector</a></h3>
+                            <p class="product-category">Connectors / Automotive</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Electromechanical Section -->
+            <section id="electromechanical" class="category-section" data-category="electromechanical">
+                <div class="category-header">
+                    <h2>Electromechanical Components</h2>
+                    
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 - Industrial Power Relay -->
+                    <div class="product-card" data-industry="industrial" data-search="relay electromechanical">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/909752334/photo/wires-and-switches-in-electric-box-electrical-panel-with-fuses-and-contactors.jpg?s=612x612&w=0&k=20&c=3XlhOYe_YpLCkR4RK8gApQZWNrf_eBOIVVqRMNQlYmM="
+                                alt="Industrial Relay" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Industrial Power Relay</a></h3>
+                            <p class="product-category">Electromechanical / Relays</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 - 12V Solenoid Valve -->
+                    <div class="product-card" data-industry="automotive" data-search="solenoid valve">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/840209276/photo/the-pressure-gauge-of-the-oil-is-very-old-waiting-for-maintenance.jpg?s=612x612&w=0&k=20&c=_VZzE27xi6zMpjwT1VeUi7cDM0M34TR7arALC3aCauY="
+                                alt="Solenoid Valve" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">12V Solenoid Valve</a></h3>
+                            <p class="product-category">Electromechanical / Valves</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hardware & Fasteners Section -->
+            <section id="hardware" class="category-section" data-category="hardware">
+                <div class="category-header">
+                    <h2>Hardware & Fasteners</h2>
+                   
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 - Aluminum Mounting Bracket -->
+                    <div class="product-card" data-industry="industrial" data-search="mounting bracket">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1678350103/photo/clip-lock-clamp-for-solar-pv-panel-module-installation-on-metal-sheet-roof-isolated-on-white.jpg?s=612x612&w=0&k=20&c=rLb-YF-G_iVC2AVKA1TzrtSPhweYZtMVb14hQP8wlLs="
+                                alt="Mounting Bracket" loading="lazy">
+                          
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Aluminum Mounting Bracket</a></h3>
+                            <p class="product-category">Hardware / Mounting</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 - Stainless Steel Screw Set -->
+                    <div class="product-card" data-industry="industrial" data-search="screws fasteners">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2160910568/photo/a-box-of-nails-and-drills.jpg?s=612x612&w=0&k=20&c=4PihZnDv4DvnFKJlOKXgu07jUfne1Z4o4jhHDlSDgQo="
+                                alt="Screw Set" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Stainless Steel Screw Set</a></h3>
+                            <p class="product-category">Hardware / Fasteners</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Integrated Circuits (ICs) Section -->
+            <section id="ics" class="category-section" data-category="ics">
+                <div class="category-header">
+                    <h2>Integrated Circuits (ICs)</h2>
+                   
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 - ATmega328P Microcontroller -->
+                    <div class="product-card" data-industry="consumer" data-search="microcontroller ic">
+                        <div class="product-badge">Popular</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/515775893/photo/computer-chip.jpg?s=612x612&w=0&k=20&c=sXFVheU1oB2TqehK1CQ_S58VpRGbfMO0hmcrFisWxmE="
+                                alt="Microcontroller IC" loading="lazy">
+                          
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">ATmega328P Microcontroller</a></h3>
+                            <p class="product-category">ICs / Microcontrollers</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 - LM7805 Voltage Regulator -->
+                    <div class="product-card" data-industry="industrial" data-search="voltage regulator ic">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2174427198/vector/power-transistor-or-mosfet.jpg?s=612x612&w=0&k=20&c=3O_NE1uGQY3SG264nqoblH8UMB1mwFER6pP3CxQVB0M="
+                                alt="Voltage Regulator" loading="lazy">
+                         
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">LM7805 Voltage Regulator</a></h3>
+                            <p class="product-category">ICs / Power Management</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 - 74HC00 NAND Gate IC -->
+                    <div class="product-card" data-industry="consumer" data-search="logic gate ic">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/91092791/photo/electronic-components-on-a-white-background.jpg?s=612x612&w=0&k=20&c=V41m8P_wm2ntkluDiuEg196HAU3LxWjtx270lSz81Z8="
+                                alt="Logic IC" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">74HC00 NAND Gate IC</a></h3>
+                            <p class="product-category">ICs / Logic Gates</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Networking Solutions Section -->
+            <section id="networking" class="category-section" data-category="networking">
+                <div class="category-header">
+                    <h2>Networking Solutions</h2>
+                   
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 - 8-Port Ethernet Switch -->
+                    <div class="product-card" data-industry="telecom" data-search="ethernet switch">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1034335068/photo/switch-8-port-gigabit.jpg?s=612x612&w=0&k=20&c=pd4dIoePENCUUlTByXC3AgVC6TXf56-me4GBklrgOOY="
+                                alt="Ethernet Switch" loading="lazy">
+                          
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">8-Port Ethernet Switch</a></h3>
+                            <p class="product-category">Networking / Switches</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 - ESP8266 WiFi Module -->
+                    <div class="product-card" data-industry="telecom" data-search="wifi module">
+                        <div class="product-badge">New</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2166851498/photo/close-up-of-computer-equipment-over-white-background.jpg?s=612x612&w=0&k=20&c=H_LX4UjuoRysiFwOOlDvG2Xa7LcYnhAu5R6N1LZ9yD4="
+                                alt="WiFi Module" loading="lazy">
+                          
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">ESP8266 WiFi Module</a></h3>
+                            <p class="product-category">Networking / Wireless</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Power Section -->
+            <section id="power" class="category-section" data-category="power">
+                <div class="category-header">
+                    <h2>Power Solutions</h2>
+                    
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-industry="industrial" data-search="power supply">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1291614666/photo/power-supply-on-orange-table.jpg?s=612x612&w=0&k=20&c=jSKq5rb18PE4AQnY_UKCqiypJBx4XdSojgPo5aURmxQ="
+                                alt="Power Supply" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">24V 5A Power Supply</a></h3>
+                            <p class="product-category">Power / PSU</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" data-industry="consumer" data-search="battery power">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1848770638/photo/lithium-ion-polymer-rechargeable-batteries-battery-isolated-on-white-include-clipping-path.jpg?s=612x612&w=0&k=20&c=VuvykyQDy6kaFy1Lz_zxYzZR0iubiOWIhADxU9c42x4="
+                                alt="Lithium Battery" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">3.7V Lithium Battery</a></h3>
+                            <p class="product-category">Power / Batteries</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="product-card" data-industry="consumer" data-search="battery power">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1201336098/photo/cut-model-of-ac-inverter-for-auto-parts.jpg?s=612x612&w=0&k=20&c=mXncOXn_X5sSywkpfJVI8GtQpdJV4Kl5Phxu5ZJh2bw="
+                                alt="Lithium Battery" loading="lazy">
+                         
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">DC-DC Converter</a></h3>
+                            <p class="product-category">Power / Power Management</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Semiconductors Section -->
+            <section id="semiconductors" class="category-section" data-category="semiconductors">
+                <div class="category-header">
+                    <h2>Semiconductors</h2>
+                    
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-industry="industrial" data-search="transistor semiconductor">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2182231564/photo/scattered-transistors-isolated-on-white-background-electronic-component-part-of-electrical.jpg?s=612x612&w=0&k=20&c=7yRFhsvpMal2KvNnl7t3uLaLUbPH0W7MHe4EXja_Zn0="
+                                alt="Transistor" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">2N2222 NPN Transistor</a></h3>
+                            <p class="product-category">Semiconductors / Transistors</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" data-industry="consumer" data-search="diode semiconductor">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2218047128/photo/semiconductor-silicon-rectifier-diodes-isolated-on-a-white-background.jpg?s=612x612&w=0&k=20&c=mQLq3rlynqcmPopq2tmYEWoEHyI97Q6fnR9sSFM8aS4="
+                                alt="Diode" loading="lazy">
+                          
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">1N4007 Rectifier Diode</a></h3>
+                            <p class="product-category">Semiconductors / Diodes</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test & Measurement Section -->
+            <section id="test-measurement" class="category-section" data-category="test-measurement">
+                <div class="category-header">
+                    <h2>Test & Measurement</h2>
+                   
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-industry="industrial" data-search="multimeter test">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1146407016/photo/measurement-of-voltage-in-electrical-socket-digital-multimeter.jpg?s=612x612&w=0&k=20&c=z4ZQIzQvcRlpJHcLa_9fTuXk993mzThYM6EY_u-Wyrk="
+                                alt="Multimeter" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Digital Multimeter</a></h3>
+                            <p class="product-category">Test / Measurement</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" data-industry="industrial" data-search="oscilloscope test">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/2194858782/video/amplitude-diagram-on-the-oscilloscope.avif?s=640x640&k=20&c=dhr-EQit-BFrmOq9Vq2N1XwdIiYo_RrQRsd9FPwTEBc="
+                                alt="Oscilloscope" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Digital Oscilloscope</a></h3>
+                            <p class="product-category">Test / Measurement</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tools Section -->
+            <section id="tools" class="category-section" data-category="tools">
+                <div class="category-header">
+                    <h2>Tools</h2>
+                    
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-industry="industrial" data-search="soldering iron">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1477149478/photo/soldering-iron-kit-on-white-background.jpg?s=612x612&w=0&k=20&c=x7PYmZ7Km5tzyz2Z1iqdGXwhErXPG7UiIGqK5sjzcII="
+                                alt="Soldering Iron" loading="lazy">
+                            
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">60W Soldering Iron</a></h3>
+                            <p class="product-category">Tools / Soldering</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" data-industry="industrial" data-search="wire stripper">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1193733506/photo/wire-cutter-or-stripper-pliers-tool-over-white-background.jpg?s=612x612&w=0&k=20&c=NVsxfeND5E4AtGuf14XZYd50JMDmsa9IE40P1IMkZ7I="
+                                alt="Wire Stripper" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Precision Wire Stripper</a></h3>
+                            <p class="product-category">Tools / Hand Tools</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card" data-industry="industrial" data-search="crimping tool">
+                        <div class="product-image">
+                            <img src="https://media.istockphoto.com/id/1804594681/photo/rj-45-and-rj-11-crimp-tool.jpg?s=612x612&w=0&k=20&c=_yfC9I0ZTqCttOlcLuIRHRo4tojML_FaX6eGhVAGrec="
+                                alt="Crimping Tool" loading="lazy">
+                           
+                        </div>
+                        <div class="product-info">
+                            <h3><a href="product-details.html">Wire Crimping Tool</a></h3>
+                            <p class="product-category">Tools / Hand Tools</p>
+                            <div class="product-price">₹</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional categories would follow the same pattern -->
+            <!-- For brevity, I'm showing 4 categories but you would add all 12 -->
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <div class="cta-card">
+                        <div class="cta-content">
+                            <h2>Need Custom Electronic Components?</h2>
+                            <p>Our team can source or manufacture custom components tailored to your specific
+                                requirements.</p>
+                        </div>
+                        <div class="cta-buttons">
+                            <a href="contact.html" class="btn btn-primary">Request Custom Quote</a>
+                            <a href="tel:+918012345678" class="btn btn-outline">
+                                <i class="fas fa-phone"></i>
+                                <span>Call Our Specialists</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#automation">Automation & Control</a></li>
+                        <li><a href="#enclosures">Enclosures & Racks</a></li>
+                        <li><a href="#cable-assemblies">Cable Assemblies</a></li>
+                        <li><a href="#connectors">Connectors</a></li>
+                        <li><a href="#ics">Integrated Circuits</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="service.html">Custom Manufacturing</a></li>
+                        <li><a href="service.html">Prototyping</a></li>
+                        <li><a href="service.html">Testing & Certification</a></li>
+                        <li><a href="service.html">Technical Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 25, Dwaipayan Pally, Belghoria,
+Kolkata, North 24 Parganas, West Bengal, 700056</li>
+                        <li><i class="fas fa-phone"></i>+91 8777318321</li>
+                        <li><i class="fas fa-envelope"></i> info@plelectronics.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 PL Electronics. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenuToggle.classList.toggle('active');
+            mainNav.classList.toggle('active');
+        });
+
+        // Category Navigation Highlighting
+        const categoryLinks = document.querySelectorAll('.category-link');
+        const categorySections = document.querySelectorAll('.category-section');
+
+        function highlightCategory() {
+            let fromTop = window.scrollY + 100;
+
+            categorySections.forEach(section => {
+                if (section.offsetTop <= fromTop &&
+                    section.offsetTop + section.offsetHeight > fromTop) {
+                    const id = section.getAttribute('id');
+
+                    categoryLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#₹{id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightCategory);
+
+        // Product Filtering
+        const categoryFilter = document.getElementById('category-filter');
+        const industryFilter = document.getElementById('industry-filter');
+        const productSearch = document.getElementById('product-search');
+        const productCards = document.querySelectorAll('.product-card');
+        const categorySectionsAll = document.querySelectorAll('.category-section');
+
+        function filterProducts() {
+            const selectedCategory = categoryFilter.value;
+            const selectedIndustry = industryFilter.value;
+            const searchTerm = productSearch.value.toLowerCase();
+
+            categorySectionsAll.forEach(section => {
+                const sectionCategory = section.getAttribute('data-category');
+                let sectionVisible = false;
+
+                // Filter by category
+                if (selectedCategory !== 'all' && selectedCategory !== sectionCategory) {
+                    section.style.display = 'none';
+                    return;
+                }
+
+                // Filter products within visible sections
+                const productsInSection = section.querySelectorAll('.product-card');
+                productsInSection.forEach(card => {
+                    const cardIndustry = card.getAttribute('data-industry');
+                    const cardSearchText = card.getAttribute('data-search').toLowerCase();
+
+                    const industryMatch = selectedIndustry === 'all' || cardIndustry === selectedIndustry;
+                    const searchMatch = searchTerm === '' || cardSearchText.includes(searchTerm);
+
+                    if (industryMatch && searchMatch) {
+                        card.style.display = 'block';
+                        sectionVisible = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show/hide entire section based on visible products
+                section.style.display = sectionVisible ? 'block' : 'none';
+            });
+        }
+
+        // Event listeners for filters
+        categoryFilter.addEventListener('change', filterProducts);
+        industryFilter.addEventListener('change', filterProducts);
+        productSearch.addEventListener('input', filterProducts);
+
+        // Initialize filtering
+        filterProducts();
+    </script>
+</body>
+
+</html>

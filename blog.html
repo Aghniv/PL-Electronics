@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - PL Electronics | Electronics Manufacturing Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add to your existing CSS */
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* Changed from default */
+        }
+
+        .header-spacer {
+            flex: 1;
+            /* Takes up all available space between logo and nav */
+            min-width: 20px;
+            /* Minimum spacing */
+        }
+
+        
+        /* Blog Specific Styles */
+        .blog-page {
+            padding: 60px 0;
+        }
+
+        .blog-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .blog-posts {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .blog-sidebar {
+            width: 350px;
+        }
+
+        @media (max-width: 992px) {
+            .blog-sidebar {
+                width: 100%;
+            }
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-card.featured {
+            border-left: 4px solid #0066cc;
+        }
+
+        .blog-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.05);
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #003366;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .blog-meta i {
+            margin-right: 5px;
+            color: #0066cc;
+        }
+
+        .blog-content h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .blog-content h2 a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .blog-content h2 a:hover {
+            color: #0066cc;
+        }
+
+        .blog-content p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Styles */
+        .sidebar-widget {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-widget h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            margin-bottom: 10px;
+        }
+
+        .category-list a {
+            display: block;
+            padding: 8px 0;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .category-list a:hover,
+        .category-list a.active {
+            color: #0066cc;
+            padding-left: 10px;
+        }
+
+        .popular-posts {
+            display: grid;
+            gap: 15px;
+        }
+
+        .popular-post {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .popular-post img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .popular-content h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .popular-content h4 a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .popular-content h4 a:hover {
+            color: #0066cc;
+        }
+
+        .popular-content span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-cloud a {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #f5f5f5;
+            color: #555;
+            border-radius: 20px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .tag-cloud a:hover {
+            background: #0066cc;
+            color: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 5px;
+        }
+
+        .page-number,
+        .page-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background: white;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .page-number:hover,
+        .page-nav:hover:not(.disabled) {
+            background: #0066cc;
+            color: white;
+        }
+
+        .page-number.active {
+            background: #0066cc;
+            color: white;
+        }
+
+        .page-nav.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: #f9f9f9;
+            padding: 60px 0;
+            margin-top: 60px;
+        }
+
+        .newsletter-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .newsletter-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .newsletter-content h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-content p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .newsletter-form .form-group {
+            display: flex;
+            max-width: 500px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+
+        .newsletter-form button {
+            padding: 12px 25px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        @media (max-width: 768px) {
+            .newsletter-form .form-group {
+                flex-direction: column;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                border-radius: 4px;
+                width: 100%;
+            }
+
+            .newsletter-form button {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header (Same as other pages) -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=644,fit=crop,q=95/YKb178Zk5RsjPxJe/logo_-_copy-removebg-preview-AGBM1ybgeVh8z1e8.png"
+                        alt="PL Electronics" class="logo-img">
+                </a>
+
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html" class="active">Blog</a></li>
+                        <li><a href="contact.html">GET A QUOTE</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blog Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>PL Electronics Blog</h1>
+            <p>Industry insights, technology trends, and company updates</p>
+        </div>
+    </section>
+
+    <!-- Blog Main Content -->
+    <main class="blog-page">
+        <div class="container">
+            <div class="blog-layout">
+                <!-- Blog Posts -->
+                <div class="blog-posts">
+                    <!-- Featured Post -->
+                    <article class="blog-card featured">
+                        <div class="blog-image">
+                            <img src="https://media.istockphoto.com/id/147456329/photo/it-engineer-in-action-configuring-servers.jpg?s=612x612&w=0&k=20&c=k_4N3ILtJ6_zi0LobzutwfJSZOVmFDNWuantHl71ZcI="
+                                alt="Featured Post" loading="lazy">
+                            <span class="blog-category">Featured</span>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> June 15, 2023</span>
+                                <span><i class="far fa-comment"></i> 5 Comments</span>
+                                <span><i class="far fa-clock"></i> 5 min read</span>
+                            </div>
+                            <h2><a href="blog-post.html">The Future of Electronics Manufacturing in India</a></h2>
+                            <p>An in-depth look at how India is becoming a global hub for electronics production and
+                                what it means for manufacturers and consumers alike. We explore government initiatives,
+                                technological advancements, and market trends shaping the industry.</p>
+                            <a href="blog-post.html" class="btn btn-primary">Read Article</a>
+                        </div>
+                    </article>
+
+                    <!-- Regular Posts -->
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://media.istockphoto.com/id/1347310666/photo/processor-chip-tech-environment-blockchain-concept.jpg?s=612x612&w=0&k=20&c=Z_3spFThU3whPdUJkV66s1b0KT6VQMIl7zJZtvEN2KI="
+                                alt="PCB Technology" loading="lazy">
+                            <span class="blog-category">Technology</span>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> May 28, 2023</span>
+                                <span><i class="far fa-comment"></i> 3 Comments</span>
+                                <span><i class="far fa-clock"></i> 4 min read</span>
+                            </div>
+                            <h2><a href="blog-post.html">Emerging Trends in PCB Technology for 2023</a></h2>
+                            <p>Discover the latest advancements in printed circuit board technology, including flexible
+                                PCBs, high-density interconnects, and sustainable materials that are revolutionizing
+                                electronics manufacturing.</p>
+                            <a href="blog-post.html" class="btn btn-primary">Read Article</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://media.istockphoto.com/id/171578443/photo/digital-stock-market-chart-display.jpg?s=612x612&w=0&k=20&c=CX4sjI60mDSbHGp2S5p9zjZYpVWVuw1RMQF2H3T4Kd8="
+                                alt="Industry 4.0" loading="lazy">
+                            <span class="blog-category">Industry Trends</span>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> April 12, 2023</span>
+                                <span><i class="far fa-comment"></i> 8 Comments</span>
+                                <span><i class="far fa-clock"></i> 6 min read</span>
+                            </div>
+                            <h2><a href="blog-post.html">Implementing Industry 4.0 in Electronics Manufacturing</a></h2>
+                            <p>How smart factories, IoT integration, and AI-driven quality control are transforming
+                                traditional electronics manufacturing processes and improving efficiency.</p>
+                            <a href="blog-post.html" class="btn btn-primary">Read Article</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://media.istockphoto.com/id/1420039885/photo/solid-state-battery-for-ev-electric-vehicle-new-research-and-development-batteries-with-solid.jpg?s=612x612&w=0&k=20&c=DuT2D73DZGg3Lp33Y_SvX-0UzVH3TvNbB74y5YWokjQ=" alt="Sustainability" loading="lazy">
+                            <span class="blog-category">Company News</span>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> March 5, 2023</span>
+                                <span><i class="far fa-comment"></i> 2 Comments</span>
+                                <span><i class="far fa-clock"></i> 3 min read</span>
+                            </div>
+                            <h2><a href="blog-post.html">Our Commitment to Sustainable Electronics Manufacturing</a>
+                            </h2>
+                            <p>Learn about PL Electronics' new sustainability initiatives, including reduced energy
+                                consumption, waste reduction programs, and eco-friendly material sourcing.</p>
+                            <a href="blog-post.html" class="btn btn-primary">Read Article</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="blog-sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="#" class="active">All Posts</a></li>
+                            <li><a href="#">Technology</a></li>
+                            <li><a href="#">Industry Trends</a></li>
+                            <li><a href="#">Company News</a></li>
+                            <li><a href="#">Product Updates</a></li>
+                            <li><a href="#">Manufacturing</a></li>
+                            <li><a href="#">Quality Control</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Popular Posts</h3>
+                        <div class="popular-posts">
+                            <div class="popular-post">
+                                <a href="#">
+                                    <img src="https://media.istockphoto.com/id/1456004820/photo/circuit-green-board-background-copy-space.jpg?s=612x612&w=0&k=20&c=KaHxzRPjoRt9TMMSEHeYgivZluCRkQeDMn1gqK3CEV8="
+                                        alt="Popular Post" loading="lazy">
+                                </a>
+                                <div class="popular-content">
+                                    <h4><a href="#">Emerging Trends in PCB Technology</a></h4>
+                                    <span><i class="far fa-calendar"></i> May 28, 2023</span>
+                                </div>
+                            </div>
+
+                            <div class="popular-post">
+                                <a href="#">
+                                    <img src="https://media.istockphoto.com/id/1063335104/photo/new-ideas-with-innovation-and-creativity.jpg?s=612x612&w=0&k=20&c=JZaA6WYcezvriP1C_d9klnis2vYo9TivxHU7_KB-gIk="
+                                        alt="Popular Post" loading="lazy">
+                                </a>
+                                <div class="popular-content">
+                                    <h4><a href="#">Implementing Industry 4.0</a></h4>
+                                    <span><i class="far fa-calendar"></i> April 12, 2023</span>
+                                </div>
+                            </div>
+
+                            <div class="popular-post">
+                                <a href="#">
+                                    <img src="https://media.istockphoto.com/id/2185887801/photo/businessman-analyze-investment-sustainability-esg-icons-esg-environmental-protection-concept.jpg?s=612x612&w=0&k=20&c=ff_BKc-yP6aIBcmyIUKQ5pW6w6GQS47oTOeMm4rOAew="
+                                        alt="Popular Post" loading="lazy">
+                                </a>
+                                <div class="popular-content">
+                                    <h4><a href="#">Sustainable Manufacturing</a></h4>
+                                    <span><i class="far fa-calendar"></i> March 5, 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Tags</h3>
+                        <div class="tag-cloud">
+                            <a href="#">PCB</a>
+                            <a href="#">Manufacturing</a>
+                            <a href="#">IoT</a>
+                            <a href="#">Automation</a>
+                            <a href="#">Quality</a>
+                            <a href="#">Design</a>
+                            <a href="#">Components</a>
+                            <a href="#">Assembly</a>
+                            <a href="#">Testing</a>
+                            <a href="#">Innovation</a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Subscribe</h3>
+                        <p>Get the latest articles delivered to your inbox</p>
+                        <form class="sidebar-subscribe">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Pagination -->
+
+        </div>
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-card">
+                <div class="newsletter-content">
+                    <h2>Subscribe to Our Newsletter</h2>
+                    <p>Get the latest updates on electronics manufacturing trends, company news, and special offers.
+                        Join our community of industry professionals today.</p>
+                </div>
+                <form class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=644,fit=crop,q=95/YKb178Zk5RsjPxJe/logo_-_copy-removebg-preview-AGBM1ybgeVh8z1e8.png"
+                            alt="PL Electronics" width="180">
+                    </a>
+                    <p>Leading electronics manufacturing services provider delivering high-quality, reliable electronic
+                        components and solutions since 2005.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-services">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="service.html">PCB Assembly</a></li>
+                        <li><a href="service.html">Product Design</a></li>
+                        <li><a href="service.html">Testing & Quality</a></li>
+                        <li><a href="service.html">Box Build Assembly</a></li>
+                        <li><a href="service.html">Prototyping</a></li>
+                        <li><a href="service.html">Component Sourcing</a></li>
+                        <li><a href="service.html">Aftermarket Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>25, Dwaipayan Pally, Belghoria,<br>Kolkata, North 24 Parganas, West Bengal,
+                                700056</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+918012345678">+91 8777318321</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:plelectronics17@gmail.com">plelectronics17@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 2:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2023 PL Electronics. All Rights Reserved.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // Blog specific JavaScript
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            if (mobileMenuToggle && mainNav) {
+                mobileMenuToggle.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    mainNav.classList.toggle('active');
+                    document.body.classList.toggle('no-scroll');
+                });
+            }
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function () {
+                    if (window.pageYOffset > 300) {
+                        backToTop.classList.add('show');
+                    } else {
+                        backToTop.classList.remove('show');
+                    }
+                });
+
+                backToTop.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Newsletter form submission
+            const newsletterForms = document.querySelectorAll('.newsletter-form, .sidebar-subscribe');
+            newsletterForms.forEach(form => {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    const submitBtn = this.querySelector('button[type="submit"]');
+
+                    if (emailInput && submitBtn) {
+                        // Simple validation
+                        if (!emailInput.value || !emailInput.value.includes('@')) {
+                            emailInput.style.borderColor = '#ff4444';
+                            return;
+                        }
+
+                        // Disable button during submission
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+
+                        // Simulate AJAX submission
+                        setTimeout(() => {
+                            submitBtn.innerHTML = '<i class="fas fa-check"></i> Subscribed!';
+                            emailInput.value = '';
+
+                            // Show success message
+                            const successMsg = document.createElement('div');
+                            successMsg.className = 'form-success';
+                            successMsg.innerHTML = '<p>Thank you for subscribing to our newsletter!</p>';
+                            this.appendChild(successMsg);
+
+                            // Reset after 3 seconds
+                            setTimeout(() => {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Subscribe';
+                                successMsg.remove();
+                            }, 3000);
+                        }, 1500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

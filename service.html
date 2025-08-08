@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - PL Electronics | Electronics Manufacturing Solutions</title>
+    <meta name="description" content="Comprehensive electronics manufacturing services including PCB assembly, product design, testing & quality assurance">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <style>
+   /* Font imports from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap');
+
+.services-overview {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-intro {
+    text-align: center;
+    margin-bottom: 60px;
+    color: #ffffff; /* Added white text color */
+}
+
+.section-label {
+    display: inline-block;
+    background: #2a5ee8;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.section-intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--dark); /* Changed to white */
+    font-weight: 700;
+    font-family: 'Roboto Condensed', sans-serif;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Added shadow for better contrast */
+}
+
+.section-intro p {
+    font-size: 1.1rem;
+    color: var(--dark); /* Changed to white with slight transparency */
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2); /* Added shadow for better contrast */
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    position: relative;
+    border-radius: 12px;
+    padding: 40px 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    z-index: 1;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    color: white; /* Base text color set to white */
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--card-bg-image);
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    transition: all 0.4s ease;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+    z-index: -1;
+    transition: all 0.4s ease;
+}
+
+.service-card:hover::before {
+    transform: scale(1.05);
+}
+
+.service-card:hover .card-overlay {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: white; /* Explicit white */
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3); /* Added shadow */
+}
+
+.service-card p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.9); /* White with slight transparency */
+}
+
+.service-features {
+    margin-bottom: 25px;
+    padding-left: 0;
+    list-style: none;
+    flex-grow: 1;
+}
+
+.service-features li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 25px;
+    text-align: left;
+    color: white; /* List item text color */
+}
+
+.service-features i {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 2px solid white;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    margin-top: auto;
+    background-color: transparent;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #2a5ee8;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-intro h2 {
+        font-size: 2rem;
+    }
+    
+    .service-card {
+        min-height: 350px;
+        padding: 30px 20px;
+    }
+    
+    .services-overview {
+        background-color: #2a5ee8; /* Fallback solid color on mobile */
+    }
+    
+    .section-intro {
+        color: white;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                   <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=644,fit=crop,q=95/YKb178Zk5RsjPxJe/logo_-_copy-removebg-preview-AGBM1ybgeVh8z1e8.png" alt class="logo">
+                </a>
+                
+                <nav class="main-nav" style="margin-left: 400px;">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="service.html"class="active">Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Manufacturing Services</h1>
+            <p>Comprehensive electronics manufacturing solutions tailored to your needs</p>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+ <!-- Services Overview -->
+<section class="services-overview">
+    <div class="container">
+        <div class="section-intro">
+            <span class="section-label">What We Offer</span>
+            <h2>End-to-End Electronics Manufacturing</h2>
+            <p>From initial design to final product delivery, PL Electronics provides complete manufacturing solutions with uncompromising quality standards.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- PCB Assembly -->
+            <div class="service-card" style="--card-bg-image: url('https://media.istockphoto.com/id/1185226644/photo/electronics-manufacturing-services-assembly-of-circuit-board-arrangement-close-up-of-the-raw.jpg?s=612x612&w=0&k=20&c=VH7u8VTSHcKJI49OY84lu5PKReFvfPdDMszMH2ZH7cs=')">
+                <div class="service-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3>PCB Assembly</h3>
+                <p>High-quality printed circuit board assembly with surface mount (SMT) and through-hole technologies.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Prototype to high-volume production</li>
+                    <li><i class="fas fa-check"></i> Mixed technology assembly</li>
+                    <li><i class="fas fa-check"></i> BGA and fine-pitch components</li>
+                </ul>
+                <a href="services/pcb-assembly.html" class="btn btn-outline">Learn More</a>
+                <div class="card-overlay"></div>
+            </div>
+            
+            <!-- Product Design -->
+            <div class="service-card" style="--card-bg-image: url('https://media.istockphoto.com/id/1176842849/photo/over-the-shoulder-shot-of-engineer-working-with-cad-software-on-desktop-computer-screen-shows.jpg?s=612x612&w=0&k=20&c=7eQF_06OsuB5zEOIiRDDhyAHRgbo6QSezbAejr1XXf8=')">
+                <div class="service-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3>Product Design</h3>
+                <p>Complete electronic product design from concept to production-ready solutions.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Schematic design & PCB layout</li>
+                    <li><i class="fas fa-check"></i> Firmware development</li>
+                    <li><i class="fas fa-check"></i> Mechanical enclosure design</li>
+                </ul>
+                <a href="services/product-design.html" class="btn btn-outline">Learn More</a>
+                <div class="card-overlay"></div>
+            </div>
+            
+            <!-- Testing & Quality -->
+            <div class="service-card" style="--card-bg-image: url('https://media.istockphoto.com/id/1499410370/photo/tick-symbol-on-a-digital-lcd-display-with-reflection.jpg?s=612x612&w=0&k=20&c=e2rpGUoEpwl2I5JrR5Nm_UjVZEvsyaEFrmoMlKWlxsc=')">
+                <div class="service-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Testing & Quality</h3>
+                <p>Comprehensive testing services to ensure product reliability and performance.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Functional testing</li>
+                    <li><i class="fas fa-check"></i> In-circuit testing (ICT)</li>
+                    <li><i class="fas fa-check"></i> Environmental stress screening</li>
+                </ul>
+                <a href="services/testing-quality.html" class="btn btn-outline">Learn More</a>
+                <div class="card-overlay"></div>
+            </div>
+            
+            <!-- Box Build Assembly -->
+            <div class="service-card" style="--card-bg-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                <div class="service-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3>Box Build Assembly</h3>
+                <p>Complete system integration including wiring, cabling, and final assembly.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Electro-mechanical assembly</li>
+                    <li><i class="fas fa-check"></i> Wiring harnesses</li>
+                    <li><i class="fas fa-check"></i> Final packaging</li>
+                </ul>
+                <a href="services/box-build.html" class="btn btn-outline">Learn More</a>
+                <div class="card-overlay"></div>
+            </div>
+            
+            <!-- Supply Chain Solutions -->
+            <div class="service-card" style="--card-bg-image: url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                <div class="service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Supply Chain Solutions</h3>
+                <p>Component sourcing and procurement with vendor management.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Component sourcing</li>
+                    <li><i class="fas fa-check"></i> Inventory management</li>
+                    <li><i class="fas fa-check"></i> Obsolescence management</li>
+                </ul>
+                <a href="services/supply-chain.html" class="btn btn-outline">Learn More</a>
+                <div class="card-overlay"></div>
+            </div>
+            
+            <!-- Aftermarket Services -->
+            <div class="service-card" style="--card-bg-image: url('https://media.istockphoto.com/id/2205439751/photo/information-technology-technical-support-customer-service-concept-it-expert-assistance-remote.jpg?s=612x612&w=0&k=20&c=jyGmYz3SICdv82qtK7avwGKRBB_QRCRhW2iyN79b0X4=')">
+                <div class="service-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Aftermarket Services</h3>
+                <p>Comprehensive support throughout your product lifecycle.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Repair & refurbishment</li>
+                    <li><i class="fas fa-check"></i> Warranty support</li>
+                    <li><i class="fas fa-check"></i> Failure analysis</li>
+                </ul>
+                <a href="services/aftermarket.html" class="btn btn-outline">Learn More</a>
+                <div class="card-overlay"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Manufacturing Process -->
+    <section class="manufacturing-process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Process</span>
+                <h2>Streamlined Manufacturing Workflow</h2>
+                <p class="section-subtitle">Efficient processes that ensure quality and reliability</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Design Review</h3>
+                        <p>Our engineers review your design for manufacturability and testability</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Prototyping</h3>
+                        <p>Rapid prototyping to validate design before full production</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Component Sourcing</h3>
+                        <p>Procurement of high-quality components from trusted suppliers</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>PCB Assembly</h3>
+                        <p>Precision assembly using automated SMT and through-hole technologies</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Testing & Quality Control</h3>
+                        <p>Comprehensive testing at every stage of production</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Final Assembly & Shipping</h3>
+                        <p>Careful packaging and timely delivery to your facility</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="capabilities-section">
+        <div class="container">
+            <div class="capabilities-grid">
+                <div class="capabilities-content">
+                    <span class="section-label">Our Capabilities</span>
+                    <h2>Advanced Manufacturing Technologies</h2>
+                    <p>PL Electronics invests in state-of-the-art equipment and continuous training to deliver the highest quality products.</p>
+                    
+                    <div class="capabilities-list">
+                        <div class="capability-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Surface Mount Technology</h4>
+                                <p>High-speed SMT lines with precision placement capabilities down to 01005 components</p>
+                            </div>
+                        </div>
+                        
+                        <div class="capability-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Through-Hole Assembly</h4>
+                                <p>Selective soldering and wave soldering for through-hole components</p>
+                            </div>
+                        </div>
+                        
+                        <div class="capability-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Box Build Integration</h4>
+                                <p>Complete system assembly including wiring, cabling, and final packaging</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="capabilities-image">
+                    <img src="https://media.istockphoto.com/id/1313287814/photo/electronic-circuit-board-production-and-computer-chip-fly-test-by-robotic-automated-machine.jpg?s=612x612&w=0&k=20&c=9ql7Egz1sAi3mbUk9J-3VU4keJofG3ifG95ohvB_b-w=" alt="Manufacturing Floor" loading="lazy">
+                    <div class="experience-badge">
+                        <span>15+</span>
+                        <p>Years of Expertise</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2>Ready to Discuss Your Project?</h2>
+                    <p>Our team is ready to assist you with any questions about our services or to provide a quote for your project.</p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                    <a href="tel:+918012345678" class="btn btn-outline">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 8777318321</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="footer-logo">
+                        <img src="images/logo-white.svg" alt="PL Electronics" width="180">
+                    </a>
+                    <p>Leading electronics manufacturing services provider delivering high-quality, reliable electronic components and solutions since 15 years.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-services">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="services/pcb-assembly.html">PCB Assembly</a></li>
+                        <li><a href="services/product-design.html">Product Design</a></li>
+                        <li><a href="services/testing-quality.html">Testing & Quality</a></li>
+                        <li><a href="services/box-build.html">Box Build Assembly</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>25, Dwaipayan Pally, Belghoria,<br>Kolkata, North 24 Parganas, West Bengal, 700056</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+918012345678">+91 8777318321</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:plelectronics17@gmail.com">plelectronics17@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2023 PL Electronics. All Rights Reserved.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/services.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Same head as index.html with updated title -->
+    <title>Contact Us - PL Electronics | Get in Touch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+</head>
+<body>
+    <!-- Same header as index.html with active state on Contact link -->
+    
+    <!-- Contact Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact PL Electronics</h1>
+            <p>We'd love to hear from you. Get in touch with our team today.</p>
+        </div>
+    </section>
+
+    <!-- Contact Main Content -->
+    <main class="contact-page">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h2>Send Us a Message</h2>
+                    <p>Have questions about our services or want to discuss a project? Fill out the form below and we'll get back to you within 24 hours.</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                            <span class="error-message">Please enter your name</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message">Please enter a valid email</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="" disabled selected>Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="sales">Sales Question</option>
+                                <option value="support">Technical Support</option>
+                                <option value="careers">Careers</option>
+                            </select>
+                            <span class="error-message">Please select a subject</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                            <span class="error-message">Please enter your message</span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="contact-info-section">
+                    <h2>Contact Information</h2>
+                    <p>Our team is ready to assist you with any questions about our services or to provide a quote for your project.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                               <i class="bi bi-buildings"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Headquarters</h3>
+                                <address>
+                                   25, Dwaipayan Pally, Belghoria,<br>Kolkata, North 24 Parganas, West Bengal, 700056
+                                </address>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone</h3>
+                                <p>
+                                    <a href="tel:+918012345678">+91 8777318321</a><br>
+                                    Mon-Fri: 9am-6pm IST
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p>
+                                    <a href="mailto:plelectronics17@gmail.com">plelectronics17@gmail.com</a><br>
+                                    <a href="mailto:sales@plelectronics.com">sales@plelectronics.com</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-map">
+                        <iframe src="https://maps.app.goo.gl/CRQUzx89CYtnRd7y5?g_st=aw" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Departments Section -->
+    <section class="departments-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Specific Departments</h2>
+                <p class="section-subtitle">Reach out directly to the appropriate team</p>
+            </div>
+            
+            <div class="departments-grid">
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h3>Customer Support</h3>
+                    <p>For technical assistance and product support</p>
+                    <a href="mailto:plelectronics17@gmail.com" class="btn-link">
+                        <span>plelectronics17@gmail.com</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Same footer as index.html -->
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
