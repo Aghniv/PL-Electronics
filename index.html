@@ -130,25 +130,48 @@
         }
 
         /* Add to your existing CSS */
-        
+
 
         /* Hero Section */
-        .hero-container {
-            display: flex;
-            min-height: 500px;
-            position: relative;
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* Glass Products Sidebar */
+        body {
+            background-color: var(--dark);
+            color: #333;
+        }
+
+        /* Hero Container */
+        .hero-container {
+            display: flex;
+            min-height: 80vh;
+            width: 100vw;
+            margin: 0;
+            max-width: none;
+            position: relative;
+            overflow: hidden;
+
+        }
+
+        /* Products Sidebar */
         .products-sidebar {
             width: 300px;
+            min-width: 220px;
+            max-width: 350px;
             background: rgba(0, 51, 102, 0.85);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-right: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 2rem;
+            padding: 2rem 1rem;
             overflow-y: auto;
             z-index: 2;
+            height: 100%;
+            box-sizing: border-box;
         }
 
         .products-sidebar h2 {
@@ -181,11 +204,13 @@
             transform: translateX(5px);
         }
 
+
         /* Hero Slider */
         .hero-slider {
             flex: 1;
             position: relative;
             overflow: hidden;
+            background-color: #333;
         }
 
         .hero-slide {
@@ -194,16 +219,29 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-size: cover;
-            background-position: center;
             opacity: 0;
             transition: opacity 1s ease-in-out;
             display: flex;
             align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
         }
+
 
         .hero-slide.active {
             opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            top: 0;
+            left: 0;
+            z-index: 0;
         }
 
         .hero-slide::before {
@@ -211,27 +249,16 @@
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-slide-1 {
-            background-image: url('https://media.istockphoto.com/id/1351241738/photo/futuristic-microchip-processor-with-lights-on-the-blue-and-cyan-background-quantum-computer.jpg?s=612x612&w=0&k=20&c=IPpRzL6k94mtpqyWi162XW4CUEpT40OOFdu_iW18x1Q=');
-        }
-
-        .hero-slide-2 {
-            background-image: url('https://media.istockphoto.com/id/1135140273/photo/close-up-macro-shot-of-electronic-printed-circuit-board-being-assembled-with-automated.jpg?s=612x612&w=0&k=20&c=JNIr5Dwo0WelKnuyIjsYJeZcPWQpSp5QwGJlZMtBOts=');
-        }
-
-        .hero-slide-3 {
-            background-image: url('https://media.istockphoto.com/id/505249223/photo/circuit-board.jpg?s=612x612&w=0&k=20&c=TgNAKVwmbLwC2_VkG6S6KV6ukx1ACZClpnPNddj_7XM=');
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
         }
 
         .hero-text {
             max-width: 600px;
-            margin-left: 4rem;
-            position: relative;
+            padding: 4rem;
+            text-align: center;
             z-index: 1;
             color: white;
             padding: 2rem;
@@ -239,34 +266,99 @@
 
         .hero-text h1 {
             font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.3;
+            margin-bottom: 1rem;
+            line-height: 1.2;
             color: white;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         .hero-text p {
             font-size: 1.2rem;
             margin-bottom: 2rem;
-            max-width: 500px;
+            line-height: 1.6;
             color: white;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         .hero-btn {
-            background-color: var(--accent);
-            color: var(--dark);
-            padding: 0.8rem 1.5rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 600;
             display: inline-block;
-            transition: all 0.2s;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent);
+            color: rgb(32, 31, 31);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
         }
 
         .hero-btn:hover {
-            background-color: #c9a227;
-            transform: translateY(-2px);
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Slider Dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+            }
+
+            .products-sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                padding: 1rem;
+            }
+
+            .product-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 0.5rem;
+            }
+
+            .hero-slide {
+                height: 60vh;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-btn {
+                padding: 0.6rem 1.5rem;
+            }
         }
 
         /* Featured Products Section */
@@ -402,8 +494,19 @@
             background-color: rgba(255, 255, 255, 0.8);
         }
 
-        /* Other sections (keep your existing styles for other sections) */
-        /* ... */
+        .about-section {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+
+        .certifications-section {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+
+        .services-section {
+            background-color: whitesmoke;
+        }
     </style>
 </head>
 
@@ -412,8 +515,7 @@
     <header>
         <div class="header-container">
             <div class="logo">
-                <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=644,fit=crop,q=95/YKb178Zk5RsjPxJe/logo_-_copy-removebg-preview-AGBM1ybgeVh8z1e8.png"
-                    alt="PL Electronics">
+                <img src="pl logo.png" alt="PL Electronics">
             </div>
 
             <div class="search-container">
@@ -430,11 +532,11 @@
                     <li><a href="about.html">About</a></li>
                     <li><a href="service.html">Services</a></li>
                     <li><a href="products.html">Products</a></li>
-                    <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li><a href="quote.html">GET A QUOTE</a></li>
                 </ul>
             </nav>
-            
+
         </div>
     </header>
 
@@ -463,30 +565,34 @@
         <div class="hero-slider">
             <!-- Slide 1 -->
             <div class="hero-slide hero-slide-1 active">
+                <img src="slide1.jpeg" alt="Custom Electronic Design" class="slide-image">
                 <div class="hero-text">
                     <h1>Precision Electronics Manufacturing Solutions</h1>
                     <p>Innovative, reliable, and cost-effective manufacturing services for OEMs worldwide</p>
-                    <a href="#" class="hero-btn">Request a Quote</a>
+                    <a href="quote.html" class="hero-btn">Request a Quote</a>
                 </div>
             </div>
 
             <!-- Slide 2 -->
             <div class="hero-slide hero-slide-2">
+                <img src="slide2.jpeg" alt="Quality Electronic Components" class="slide-image">
                 <div class="hero-text">
                     <h1>Quality Components for Demanding Applications</h1>
                     <p>High-performance electronic components that meet the most stringent industry standards</p>
-                    <a href="#" class="hero-btn">Browse Products</a>
+                    <a href="products.html" class="hero-btn">Browse Products</a>
                 </div>
             </div>
 
             <!-- Slide 3 -->
             <div class="hero-slide hero-slide-3">
+                <img src="slide3.jpeg" alt="Custom Electronic Design" class="slide-image">
                 <div class="hero-text">
                     <h1>Custom Electronic Design Services</h1>
                     <p>From concept to production - we bring your electronic ideas to life</p>
-                    <a href="#" class="hero-btn">Learn More</a>
+                    <a href="service.html" class="hero-btn">Learn More</a>
                 </div>
             </div>
+
             <div class="slider-dots">
                 <span class="dot active" data-slide="0"></span>
                 <span class="dot" data-slide="1"></span>
@@ -505,8 +611,8 @@
         <div class="products-grid">
             <!-- Product 1 -->
             <div class="product-card">
-                <div class="product-image"
-                    style="background-image: url('https://media.istockphoto.com/id/1307839840/photo/circuit-board-with-electronic-components.jpg?s=612x612&w=0&k=20&c=Gwm4jLfyxc-DT4sL2dUAtcrNqoyUsfiNLN0SxYTuOds=');">
+                <div class="product-image">
+                    <img src="dense pcb.jpeg" alt="Product Name" loading="lazy">
                 </div>
                 <div class="product-info">
                     <span class="product-category">PCB Assembly</span>
@@ -520,8 +626,8 @@
 
             <!-- Product 2 -->
             <div class="product-card">
-                <div class="product-image"
-                    style="background-image: url('https://media.istockphoto.com/id/119131590/photo/a-single-electronic-circuit-board.jpg?s=612x612&w=0&k=20&c=cS4QMfrQR-DG3VDZO888b2kZX35os4lw08N5a63TrAg=');">
+                <div class="product-image">
+                    <img src="arm cortex.jpeg" alt="Product Name" loading="lazy">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Microcontrollers</span>
@@ -534,8 +640,8 @@
 
             <!-- Product 3 -->
             <div class="product-card">
-                <div class="product-image"
-                    style="background-image: url('https://media.istockphoto.com/id/1201336098/photo/cut-model-of-ac-inverter-for-auto-parts.jpg?s=612x612&w=0&k=20&c=mXncOXn_X5sSywkpfJVI8GtQpdJV4Kl5Phxu5ZJh2bw=');">
+                <div class="product-image">
+                    <img src="dc cov.png" alt="Product Name" loading="lazy">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Power Management</span>
@@ -548,8 +654,8 @@
 
             <!-- Product 4 -->
             <div class="product-card">
-                <div class="product-image"
-                    style="background-image: url('https://media.istockphoto.com/id/2178290563/photo/close-up-of-rj-45-ethernet-networking-jack-isolated.jpg?s=612x612&w=0&k=20&c=ozA6PC38XekviuA2FIfazgC2rz6Gwtjp0T3i9MCd6VQ=');">
+                <div class="product-image">
+                    <img src="rj45.png" alt="Product Name" loading="lazy">
                 </div>
                 <div class="product-info">
                     <span class="product-category">Connectors</span>
@@ -575,8 +681,7 @@
                     <h3>PCB Assembly</h3>
                 </div>
                 <div class="card-image">
-                    <img src="https://media.istockphoto.com/id/1185226644/photo/electronics-manufacturing-services-assembly-of-circuit-board-arrangement-close-up-of-the-raw.jpg?s=612x612&w=0&k=20&c=VH7u8VTSHcKJI49OY84lu5PKReFvfPdDMszMH2ZH7cs="
-                        alt="PCB Assembly" loading="lazy">
+                    <img src="pcb asymb.png" alt="PCB Assembly" loading="lazy">
                 </div>
                 <div class="card-body">
                     <p>High-quality printed circuit board assembly with SMT and through-hole technologies for prototypes
@@ -605,8 +710,7 @@
                     <h3>Product Design</h3>
                 </div>
                 <div class="card-image">
-                    <img src="https://media.istockphoto.com/id/1176842849/photo/over-the-shoulder-shot-of-engineer-working-with-cad-software-on-desktop-computer-screen-shows.jpg?s=612x612&w=0&k=20&c=7eQF_06OsuB5zEOIiRDDhyAHRgbo6QSezbAejr1XXf8="
-                        alt="Product Design" loading="lazy">
+                    <img src="prod des.png" alt="Product Design" loading="lazy">
                 </div>
                 <div class="card-body">
                     <p>Complete electronic product design services from concept to production-ready solutions.</p>
@@ -634,8 +738,7 @@
                     <h3>Testing & Quality</h3>
                 </div>
                 <div class="card-image">
-                    <img src="https://media.istockphoto.com/id/1499410370/photo/tick-symbol-on-a-digital-lcd-display-with-reflection.jpg?s=612x612&w=0&k=20&c=e2rpGUoEpwl2I5JrR5Nm_UjVZEvsyaEFrmoMlKWlxsc="
-                        alt="Testing & Quality" loading="lazy">
+                    <img src="TQ.png" alt="Testing & Quality" loading="lazy">
                 </div>
                 <div class="card-body">
                     <p>Comprehensive testing services to ensure product reliability and performance.</p>
@@ -659,7 +762,7 @@
             <a href="contact.html" class="btn btn-primary">
                 <i class="fas fa-paper-plane"></i> Get a Free Consultation
             </a>
-            <a href="services.html" class="btn btn-outline">
+            <a href="service.html" class="btn btn-outline">
                 View All Services <i class="fas fa-arrow-right"></i>
             </a>
         </div>
@@ -714,8 +817,8 @@
 
             <div class="why-choose-grid">
                 <!-- Card 1 - Proven Expertise -->
-                <div class="why-card"
-                    style="--card-bg-image: url('https://images.unsplash.com/photo-1597852074816-d933c7d2b988?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+                <div class="why-card">
+                    <img src="expertise.png" alt="Proven Expertise" class="card-bg-image">
                     <div class="card-bg-overlay"></div>
                     <div class="card-content">
                         <div class="card-icon">
@@ -730,8 +833,8 @@
                 </div>
 
                 <!-- Card 2 - Advanced Facility -->
-                <div class="why-card"
-                    style="--card-bg-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+                <div class="why-card">
+                    <img src="facility.png" alt="Advanced Facility" class="card-bg-image">
                     <div class="card-bg-overlay"></div>
                     <div class="card-content">
                         <div class="card-icon">
@@ -746,8 +849,8 @@
                 </div>
 
                 <!-- Card 3 - Quality & Reliability -->
-                <div class="why-card"
-                    style="--card-bg-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+                <div class="why-card">
+                    <img src="quality.png" alt="Quality & Reliability" class="card-bg-image">
                     <div class="card-bg-overlay"></div>
                     <div class="card-content">
                         <div class="card-icon">
@@ -762,8 +865,8 @@
                 </div>
 
                 <!-- Card 4 - Comprehensive Support -->
-                <div class="why-card"
-                    style="--card-bg-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60')">
+                <div class="why-card">
+                    <img src="support.png" alt="Comprehensive Support" class="card-bg-image">
                     <div class="card-bg-overlay"></div>
                     <div class="card-content">
                         <div class="card-icon">
@@ -776,13 +879,6 @@
                     </div>
                     <div class="card-hover"></div>
                 </div>
-            </div>
-
-            <div class="section-footer">
-                <a href="contact.html" class="cta-button">
-                    <span>Start Your Project Today</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
             </div>
         </div>
     </section>
@@ -813,8 +909,6 @@
     </section>
 
     <!-- Industries Section -->
-
-
     <section class="support-services-section">
         <div class="container">
             <div class="section-header">
@@ -823,22 +917,31 @@
                     from start to finish.</p>
             </div>
             <div class="support-services-grid">
-                <div class="support-card"
-                    style="background-image: url('https://media.istockphoto.com/id/1439425791/photo/digital-technology-software-development-concept-coding-programmer-working-on-laptop-with.jpg?s=612x612&w=0&k=20&c=43WZfDZcnI2lULx83NVAtFiGyzKHzi4HyLqYZgggX-c=');">
+                <!-- Technical Support Card -->
+                <div class="support-card">
+                    <img src="tech sup.png" alt="Technical Support" class="support-card-image">
+                    <div class="support-card-overlay"></div>
                     <div class="support-card-content">
                         <h3>Technical Support</h3>
                         <p>Expert assistance for troubleshooting, design queries, and process optimization.</p>
                     </div>
                 </div>
-                <div class="support-card"
-                    style="background-image: url('https://media.istockphoto.com/id/1177117400/photo/coworkers-rushing-to-load-packages-in-a-delivery-van.jpg?s=612x612&w=0&k=20&c=8krDiH4YSGF-koks39RregS_bt_vEutsdPsUbWFQQ7k=');">
+
+                <!-- Logistics & Delivery Card -->
+                <div class="support-card">
+                    <img src="logistic.png" alt="Logistics & Delivery"
+                        class="support-card-image">
+                    <div class="support-card-overlay"></div>
                     <div class="support-card-content">
                         <h3>Logistics & Delivery</h3>
                         <p>Reliable logistics and on-time delivery to keep your supply chain efficient.</p>
                     </div>
                 </div>
-                <div class="support-card"
-                    style="background-image: url('https://media.istockphoto.com/id/1071030302/photo/female-inventory-manager-shows-digital-tablet-information-to-a-worker-holding-cardboard-box.jpg?s=612x612&w=0&k=20&c=_PRg90QRTbxUPDljUJEAc9n5WnBG8TkMoEneC554Ag8=');">
+
+                <!-- After-Sales Support Card -->
+                <div class="support-card">
+                    <img src="after mark.png"After-Sales Support" class="support-card-image">
+                    <div class="support-card-overlay"></div>
                     <div class="support-card-content">
                         <h3>After-Sales Support</h3>
                         <p>Dedicated after-sales support for maintenance, upgrades, and customer satisfaction.</p>
@@ -857,7 +960,7 @@
                     <p>Contact us today to discuss your electronics manufacturing needs with our expert team.</p>
                 </div>
                 <div class="cta-buttons">
-                    <a href="contact.html" class="btn btn-primary">
+                    <a href="quote.html" class="btn btn-primary">
                         <span>Get a Quote</span>
                         <i class="fas fa-paper-plane"></i>
                     </a>
@@ -896,7 +999,6 @@
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="services.html">Services</a></li>
                         <li><a href="products.html">Products</a></li>
-                        <li><a href="blog.html">Blog</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
@@ -904,7 +1006,7 @@
                 <div class="footer-services">
                     <h3>Services</h3>
                     <ul>
-                        <li><a href="service.html">PCB Assembly</a></li>
+                        <li><a href="service.html#">PCB Assembly</a></li>
                         <li><a href="service.html">Product Design</a></li>
                         <li><a href="service.html">Testing & Quality</a></li>
                         <li><a href="service.html">Box Build Assembly</a></li>
@@ -950,6 +1052,7 @@
 
     <!-- JavaScript -->
     <script src="script.js"></script>
+    <script src="bot.js"></script>
 </body>
 
 </html>
